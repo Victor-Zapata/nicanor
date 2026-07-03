@@ -577,12 +577,13 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em
   will-change: transform;
 }
 .gallery-card {
+  --gcw: clamp(168px, 24vw, 250px);   /* card width — overridable per breakpoint */
   position: absolute;
   top: 0; left: 0;
-  width: clamp(168px, 24vw, 250px);
+  width: var(--gcw);
   aspect-ratio: 3 / 4;
-  margin-top: calc(clamp(168px, 24vw, 250px) * -0.667);   /* ≈ -height/2 */
-  margin-left: calc(clamp(168px, 24vw, 250px) * -0.5);
+  margin-top: calc(var(--gcw) * -0.667);   /* ≈ -height/2 */
+  margin-left: calc(var(--gcw) * -0.5);
   border-radius: var(--radius);
   overflow: clip;
   border: 1px solid var(--line);
@@ -615,12 +616,12 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em
 }
 .gallery__hint svg { width: 18px; height: 18px; }
 
-/* Mobile / no-JS fallback: clean vertical column (no cramped 3D ring) */
+/* No-JS / fallback: simple responsive strip */
 .gallery__ring:not(.is-ready) {
   height: auto;
   perspective: none;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   -webkit-mask-image: none; mask-image: none;
   cursor: default;
@@ -630,15 +631,14 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em
 }
 .gallery__ring:not(.is-ready) .gallery-card {
   position: relative; margin: 0; width: auto; inset: auto;
-  aspect-ratio: 4 / 3;   /* landscape so a stacked column isn't overly tall */
 }
 .gallery__ring:not(.is-ready) .gallery-card figcaption { opacity: 1; transform: none; }
-/* the drag hint is meaningless in the column fallback */
-.gallery__ring:not(.is-ready) + .gallery__hint { display: none; }
 
-@media (min-width: 540px) {
-  .gallery__ring:not(.is-ready) { grid-template-columns: repeat(2, 1fr); }
-  .gallery__ring:not(.is-ready) .gallery-card { aspect-ratio: 3 / 4; }
+/* Phones: smaller cards + a bit more depth so the spinning ring stays spaced
+   (fewer cards on the ring — see main.js — keeps them from overlapping) */
+@media (max-width: 719px) {
+  .gallery__ring { perspective: 1150px; height: clamp(320px, 82vw, 460px); }
+  .gallery-card { --gcw: clamp(148px, 44vw, 200px); }
 }
 
 /* =============================================================

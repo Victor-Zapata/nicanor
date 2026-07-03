@@ -321,19 +321,20 @@
     var originals = $$(".gallery-card", ring);
     if (originals.length < 2) return;
 
-    /* Re-evaluate when crossing the desktop/mobile breakpoint. */
-    var MOBILE = window.matchMedia("(max-width: 719px)");
-    if (MOBILE.addEventListener) {
-      MOBILE.addEventListener("change", function () { location.reload(); });
+    /* Re-layout cleanly when crossing the mobile/desktop breakpoint (the ring
+       density and card size differ, so a fresh build reads best). */
+    var mqNarrow = window.matchMedia("(max-width: 719px)");
+    if (mqNarrow.addEventListener) {
+      mqNarrow.addEventListener("change", function () { location.reload(); });
     }
-    /* On phones the 3D ring gets cramped and photos overlap — bail out and let
-       the CSS fallback render a clean vertical column (stage stays non-ready). */
-    if (MOBILE.matches) return;
 
-    /* densify the ring so there's always something up front */
+    /* densify the ring so there's always something up front — but on phones keep
+       fewer cards so they stay spaced out on the narrow ring (no overlap) */
     if (!ring.getAttribute("data-built")) {
       ring.setAttribute("data-built", "1");
-      var targetN = originals.length < 12 ? originals.length * 2 : originals.length;
+      var targetN = mqNarrow.matches
+        ? originals.length
+        : (originals.length < 12 ? originals.length * 2 : originals.length);
       var i = 0;
       while ($$(".gallery-card", ring).length < targetN) {
         var clone = originals[i % originals.length].cloneNode(true);
