@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicanor Multiespacio — Salón de eventos y fiestas en Córdoba</title>
+  <meta name="description" content="Multiespacio de eventos en Córdoba: salón cerrado, galería, patio y parque en un solo lugar. Cumpleaños, casamientos y celebraciones con catering, DJ, ambientación y producción integral." />
+  <link rel="canonical" href="https://www.nicanormultiespacio.com.ar/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nicanor Multiespacio — El evento que querés, como lo querés" />
+  <meta property="og:description" content="Salón, galería, patio y parque en un solo lugar de Córdoba. Producción integral de eventos." />
+  <meta property="og:image" content="https://www.nicanormultiespacio.com.ar/assets/img/espacio-galeria.webp" />
+  <meta property="og:locale" content="es_AR" />
+  <meta name="theme-color" content="#0F0D13" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("nicanor-theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=20260702i" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EventVenue",
+    "name": "Nicanor Multiespacio",
+    "description": "Multiespacio de eventos en Córdoba: salón cerrado, galería, patio y parque con producción integral.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Enfermera Clermont 256",
+      "addressLocality": "Córdoba",
+      "addressCountry": "AR"
+    },
+    "telephone": "+5493512466429",
+    "email": "hola@nicanormultiespacio.com.ar",
+    "sameAs": ["https://www.instagram.com/nicanormultiespacio"]
+  }
+  </script>
+
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/lenis.min.js"></script>
+  <script defer src="lib/manifest.js?v=20260702i"></script>
+  <script defer src="main.js?v=20260702i"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ============================== NAV ============================== -->
+  <header class="nav" id="nav">
+    <nav class="nav__pill" aria-label="Principal">
+      <a class="nav__brand" href="#top" aria-label="Nicanor Multiespacio — inicio">
+        <span class="nav__logo" role="img" aria-label="Nicanor Multiespacio"></span>
+      </a>
+      <div class="nav__links">
+        <a href="#espacios">Espacios</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#cumples">Fiestas</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+      <button class="themebtn" id="themebtn" type="button" aria-label="Cambiar entre modo día y noche" aria-pressed="false">
+        <svg class="themebtn__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        <svg class="themebtn__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn--solid btn--sm nav__cta" href="#reservar">Reservá tu fecha</a>
+      <button class="nav__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="mmenu" id="mobile-menu" hidden>
+    <nav aria-label="Menú móvil">
+      <a href="#espacios">Espacios</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#cumples">Fiestas</a>
+      <a href="#faq">Preguntas</a>
+      <a class="btn btn--solid" href="#reservar">Reservá tu fecha</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero__mesh" aria-hidden="true"></div>
+      <canvas class="hero__bokeh" id="bokeh" aria-hidden="true"></canvas>
+      <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="assets/video/hero.mp4" type="video/mp4" />
+      </video>
+      <div class="hero__veil" aria-hidden="true"></div>
+
+      <div class="hero__inner" id="hero-inner">
+        <p class="badge hero__badge"><span class="badge__dot" aria-hidden="true"></span>Multiespacio de eventos · Córdoba</p>
+        <h1 class="hero__title">El evento que querés,<br /><em class="grad">como lo querés.</em></h1>
+        <p class="hero__sub">Salón cerrado, galería, patio y parque en un solo lugar de Córdoba.
+        Cumpleaños, casamientos y celebraciones con producción integral,
+        para que lo único que tengas que hacer sea disfrutar.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" data-magnetic href="#reservar">Reservá tu fecha</a>
+          <a class="btn btn--ghost" href="#espacios">Conocer los espacios</a>
+        </div>
+        <p class="hero__loc">Enfermera Clermont 256 · Córdoba Capital</p>
+      </div>
+
+      <a class="hero__scroll" href="#porque" aria-label="Bajar a la siguiente sección">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+        <span class="hero__scroll-txt">Deslizá</span>
+      </a>
+    </section>
+
+    <!-- ============================== BENEFICIOS ============================== -->
+    <section class="porque section" id="porque">
+      <div class="container porque__grid">
+        <div class="porque__intro" data-stagger>
+          <p class="badge">¿Por qué Nicanor?</p>
+          <h2 class="section__title">Todo lo que una gran fiesta necesita, <em class="grad">puertas adentro.</em></h2>
+          <p class="section__lead">Un solo lugar, un solo equipo y cero llamadas cruzadas
+          entre proveedores. Así se organiza un evento sin perder la cabeza.</p>
+        </div>
+        <ol class="porque__list" data-stagger>
+          <li class="prow">
+            <span class="prow__num" aria-hidden="true">01</span>
+            <div>
+              <h3>Cuatro ambientes, un solo alquiler</h3>
+              <p>Salón cerrado, galería, patio y parque se combinan según tu evento,
+              la cantidad de invitados y el clima del día.</p>
+            </div>
+          </li>
+          <li class="prow">
+            <span class="prow__num" aria-hidden="true">02</span>
+            <div>
+              <h3>Producción integral</h3>
+              <p>Catering, barra de tragos, DJ, sonido, iluminación y pantallas LED,
+              gestionados por el mismo equipo de principio a fin.</p>
+            </div>
+          </li>
+          <li class="prow">
+            <span class="prow__num" aria-hidden="true">03</span>
+            <div>
+              <h3>Ambientación a tu medida</h3>
+              <p>Mobiliario, decoración floral, plantas y luces que se adaptan
+              al estilo de tu celebración — de lo más clásico a lo más jugado.</p>
+            </div>
+          </li>
+          <li class="prow">
+            <span class="prow__num" aria-hidden="true">04</span>
+            <div>
+              <h3>Vos, de invitado</h3>
+              <p>Coordinamos bandas, magos, juegos y cada detalle del cronograma
+              para que en tu propia fiesta seas un invitado más.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="container stats" data-stagger>
+        <div class="stat"><span class="stat__n" data-count="4">0</span><span class="stat__l">ambientes que se combinan</span></div>
+        <div class="stat"><span class="stat__n" data-count="7">0</span><span class="stat__l">tipos de eventos</span></div>
+        <div class="stat"><span class="stat__n" data-count="1">0</span><span class="stat__l">solo equipo de producción</span></div>
+        <div class="stat"><span class="stat__n" data-count="360" data-suffix="°">0</span><span class="stat__l">de servicio, adentro y afuera</span></div>
+      </div>
+    </section>
+
+    <!-- ============================== ESPACIOS ============================== -->
+    <section class="espacios section" id="espacios">
+      <div class="container section__head" data-stagger>
+        <p class="badge">Los espacios</p>
+        <h2 class="section__title">Un lugar que <em class="grad">cambia con tu fiesta.</em></h2>
+        <p class="section__lead">Adentro, afuera o las dos cosas: los cuatro ambientes
+        se abren y se combinan para que el evento fluya de la tarde a la noche.</p>
+      </div>
+
+      <div class="deck container">
+        <article class="deck__card" style="--i:0">
+          <figure class="deck__media"><img src="assets/img/espacio-salon.webp" alt="Salón cerrado de Nicanor ambientado para una fiesta con globos y mesa de festejo" loading="lazy" decoding="async" /></figure>
+          <div class="deck__body">
+            <span class="deck__num" aria-hidden="true">01</span>
+            <h3>Salón cerrado</h3>
+            <p>El corazón de la fiesta: amplio, climatizado y listo para transformarse
+            en pista de baile, living o comedor según la hora de la noche.</p>
+            <ul class="deck__tags"><li>Climatizado</li><li>Pista de baile</li><li>Pantallas LED</li></ul>
+          </div>
+        </article>
+        <article class="deck__card" style="--i:1">
+          <figure class="deck__media"><img src="assets/img/espacio-galeria.webp" alt="Galería iluminada de noche con mesas al aire libre" loading="lazy" decoding="async" /></figure>
+          <div class="deck__body">
+            <span class="deck__num" aria-hidden="true">02</span>
+            <h3>Galería</h3>
+            <p>Techo y aire libre al mismo tiempo. La transición perfecta entre
+            el salón y el verde, con luz cálida hasta la última hora.</p>
+            <ul class="deck__tags"><li>Semi cubierta</li><li>Vista al parque</li><li>Luz cálida</li></ul>
+          </div>
+        </article>
+        <article class="deck__card" style="--i:2">
+          <figure class="deck__media"><img src="assets/img/espacio-patio.webp" alt="Patio nocturno con luces cálidas para eventos al aire libre" loading="lazy" decoding="async" /></figure>
+          <div class="deck__body">
+            <span class="deck__num" aria-hidden="true">03</span>
+            <h3>Patio</h3>
+            <p>Luces colgantes, mesas bajo el cielo y esa sensación de fiesta
+            en casa — pero sin tener que levantar nada al día siguiente.</p>
+            <ul class="deck__tags"><li>Al aire libre</li><li>Luces colgantes</li><li>Barra exterior</li></ul>
+          </div>
+        </article>
+        <article class="deck__card" style="--i:3">
+          <figure class="deck__media"><img src="assets/img/espacio-parque.webp" alt="Parque y jardín con césped y árboles" loading="lazy" decoding="async" /></figure>
+          <div class="deck__body">
+            <span class="deck__num" aria-hidden="true">04</span>
+            <h3>Parque y jardín</h3>
+            <p>Verde abierto para juegos, ceremonias al aire libre, family days
+            y atardeceres que se aplauden solos.</p>
+            <ul class="deck__tags"><li>Juegos</li><li>Ceremonias</li><li>Family day</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== GALERÍA ============================== -->
+    <section class="galeria section" id="galeria">
+      <div class="container section__head section__head--split" data-stagger>
+        <div>
+          <p class="badge">Galería</p>
+          <h2 class="section__title">Momentos que <em class="grad">ya pasaron por acá.</em></h2>
+        </div>
+        <p class="section__lead">Cada fiesta deja su postal. Estas son algunas —
+        la próxima puede ser la tuya.</p>
+      </div>
+      <div class="container" data-stagger>
+        <div class="gallery__ring" id="gallery-ring" aria-label="Galería de eventos — arrastrá para girar">
+          <div class="ring">
+            <figure class="gallery-card"><img src="assets/img/gal-luces.webp" alt="Luces cálidas desenfocadas durante una fiesta de noche" loading="lazy" decoding="async" /><figcaption>La noche, encendida</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/gal-catering.webp" alt="Tabla de catering lista para la recepción" loading="lazy" decoding="async" /><figcaption>Catering de recepción</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/gal-mesa.webp" alt="Torre de cupcakes decorados sobre la mesa dulce" loading="lazy" decoding="async" /><figcaption>Mesa dulce</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/espacio-galeria.webp" alt="La galería del multiespacio iluminada de noche" loading="lazy" decoding="async" /><figcaption>La galería, de noche</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/gal-dulce.webp" alt="Torta artesanal servida en un evento" loading="lazy" decoding="async" /><figcaption>Pastelería artesanal</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/gal-brindis.webp" alt="Invitados brindando en una mesa de celebración" loading="lazy" decoding="async" /><figcaption>El brindis</figcaption></figure>
+            <figure class="gallery-card"><img src="assets/img/gal-cupcakes.webp" alt="Cupcakes decorados para un cumpleaños" loading="lazy" decoding="async" /><figcaption>Detalles que suman</figcaption></figure>
+          </div>
+        </div>
+        <p class="gallery__hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 4 12l4 5M16 7l4 5-4 5"/></svg>
+          Arrastrá o deslizá para girar
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== SERVICIOS ============================== -->
+    <section class="servicios section" id="servicios">
+      <div class="container section__head" data-stagger>
+        <p class="badge">Servicios incluidos</p>
+        <h2 class="section__title">Producción integral, <em class="grad">sin letra chica.</em></h2>
+        <p class="section__lead">Todo lo que un evento necesita, resuelto por un mismo equipo.
+        También llevamos el catering a tu casa si el festejo es en domicilio.</p>
+      </div>
+      <div class="container svc__grid" data-stagger>
+        <article class="svc">
+          <span class="svc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0 1 16 0" /><path d="M2 15h20" /><path d="M12 7V5" /><path d="M8 19h8" /></svg>
+          </span>
+          <h3>Catering &amp; barra</h3>
+          <p>Servicio completo con recepción, tablas y cazuelas, asados criollos,
+          servicio informal a la mesa y barras de tragos.</p>
+          <ul class="svc__list"><li>Recepción y tablas</li><li>Asados y cazuelas</li><li>Barra de tragos</li><li>Delivery a domicilio</li></ul>
+        </article>
+        <article class="svc">
+          <span class="svc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="17" r="3" /><circle cx="18" cy="15" r="3" /><path d="M11 17V6l10-2v11" /></svg>
+          </span>
+          <h3>Sonido &amp; iluminación</h3>
+          <p>DJ en cabina, iluminación escénica y tecnología LED para que
+          la pista se sienta como la de un festival.</p>
+          <ul class="svc__list"><li>DJ profesional</li><li>Iluminación escénica</li><li>Pantallas LED</li><li>Pisos LED</li></ul>
+        </article>
+        <article class="svc">
+          <span class="svc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3" /><path d="M12 21a7 7 0 0 0 7-7c0-4-3-6-7-11-4 5-7 7-7 11a7 7 0 0 0 7 7Z" /></svg>
+          </span>
+          <h3>Ambientación</h3>
+          <p>Mobiliario variado, decoración floral, plantas y luces
+          personalizables para vestir cada ambiente a tu estilo.</p>
+          <ul class="svc__list"><li>Mobiliario a elección</li><li>Decoración floral</li><li>Plantas y verde</li><li>Luces personalizables</li></ul>
+        </article>
+        <article class="svc">
+          <span class="svc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9L9.5 8Z" /></svg>
+          </span>
+          <h3>Producción &amp; shows</h3>
+          <p>Gestionamos bandas en vivo, magos, juegos y animación
+          para que el cronograma fluya sin que lo notes.</p>
+          <ul class="svc__list"><li>Bandas en vivo</li><li>Magos y shows</li><li>Juegos y animación</li><li>Coordinación integral</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== CUMPLEAÑOS DESTACADOS ============================== -->
+    <section class="cumples section" id="cumples">
+      <div class="container section__head" data-stagger>
+        <p class="badge">Fiestas destacadas</p>
+        <h2 class="section__title">Acá se celebra <em class="grad">de todo.</em></h2>
+        <p class="section__lead">De los cumpleaños infantiles a los casamientos,
+        cada formato tiene su propia manera de usar el espacio.</p>
+      </div>
+      <div class="marquee" data-stagger>
+        <div class="marquee__track" id="cumples-track">
+          <article class="ccard"><figure><img src="assets/img/cumple-2.webp" alt="Chicos soplando las velitas en un cumpleaños infantil" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">Infantiles</span><h3>Cumpleaños infantiles</h3><p>Parque para correr, salón para la torta y animación coordinada.</p></div></article>
+          <article class="ccard"><figure><img src="assets/img/cumple-3.webp" alt="Torta con velitas encendidas en una fiesta de noche" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">Quinces &amp; adultos</span><h3>Cumpleaños de 15 y adultos</h3><p>Pista, DJ, barra de tragos y luces hasta la madrugada.</p></div></article>
+          <article class="ccard"><figure><img src="assets/img/gal-brindis.webp" alt="Brindis de celebración en una boda" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">Casamientos</span><h3>Casamientos</h3><p>Ceremonia en el jardín, recepción en la galería, fiesta en el salón.</p></div></article>
+          <article class="ccard"><figure><img src="assets/img/cumple-1.webp" alt="Chicos jugando disfrazados en una fiesta temática" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">Familia</span><h3>Bautismos y comuniones</h3><p>Formato de tarde, catering familiar y espacio de juegos.</p></div></article>
+          <article class="ccard"><figure><img src="assets/img/espacio-parque.webp" alt="Parque verde preparado para un family day" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">Empresas</span><h3>Family days y fin de año</h3><p>Aire libre, juegos por equipos y asado para toda la empresa.</p></div></article>
+          <article class="ccard"><figure><img src="assets/img/espacio-patio.webp" alt="Patio con luces preparado para un after" loading="lazy" decoding="async" /></figure><div><span class="ccard__tag">After &amp; corporativo</span><h3>Afters y capacitaciones</h3><p>Del proyector al atardecer con tragos, sin cambiar de sede.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TESTIMONIOS ============================== -->
+    <section class="testi section" id="opiniones">
+      <div class="container" data-stagger>
+        <p class="badge badge--center">Lo que dicen</p>
+        <div class="testi__stage" id="testi-stage" aria-live="polite">
+          <blockquote class="testi__q is-active">
+            <p>“Hicimos el cumple de mi hija un sábado a la tarde y no tuve que
+            resolver nada: catering, animación y hasta la torta. Los chicos
+            terminaron jugando en el parque hasta que se fue el sol.”</p>
+            <footer><cite>Valeria G.</cite><span>Cumpleaños infantil</span></footer>
+          </blockquote>
+          <blockquote class="testi__q">
+            <p>“El casamiento fue de la ceremonia en el jardín a la pista del salón
+            sin que nadie tuviera que moverse en auto. Eso no tiene precio.”</p>
+            <footer><cite>Julián &amp; Sofía</cite><span>Casamiento</span></footer>
+          </blockquote>
+          <blockquote class="testi__q">
+            <p>“Organizamos el fin de año de la empresa para 90 personas.
+            Un solo contacto por WhatsApp y cero sorpresas en el presupuesto.”</p>
+            <footer><cite>Marcos D.</cite><span>Evento corporativo</span></footer>
+          </blockquote>
+          <blockquote class="testi__q">
+            <p>“Los 15 de mi sobrina: pantalla LED, DJ y una barra que no paró.
+            La familia todavía habla de esa noche.”</p>
+            <footer><cite>Carina M.</cite><span>Cumpleaños de 15</span></footer>
+          </blockquote>
+        </div>
+        <div class="testi__nav">
+          <button class="testi__btn" id="testi-prev" aria-label="Testimonio anterior">‹</button>
+          <div class="testi__dots" id="testi-dots" role="tablist" aria-label="Elegir testimonio"></div>
+          <button class="testi__btn" id="testi-next" aria-label="Testimonio siguiente">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="faq section" id="faq">
+      <div class="container faq__grid">
+        <div class="faq__intro" data-stagger>
+          <p class="badge">Preguntas frecuentes</p>
+          <h2 class="section__title">Lo que todos preguntan <em class="grad">antes de reservar.</em></h2>
+          <p class="section__lead">¿Tenés otra duda? Escribinos por WhatsApp
+          y te respondemos en el día.</p>
+          <a class="btn btn--ghost" href="https://wa.me/5493512466429" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <div class="faq__list" data-stagger id="faq-list">
+          <details class="fitem" open>
+            <summary>¿Cómo reservo una fecha?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Escribinos por WhatsApp o por el formulario con la fecha tentativa
+            y el tipo de evento. Coordinamos una visita para que conozcas los espacios
+            y la fecha se confirma con una seña.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Qué incluye el alquiler del espacio?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>El uso de los ambientes que tu evento necesite (salón, galería,
+            patio y parque) y el equipo de coordinación. Catering, técnica, ambientación
+            y shows se arman a medida sobre esa base.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Puedo hacer el evento de día o de noche?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Las dos cosas. Los cumpleaños infantiles y family days suelen ser
+            de tarde aprovechando el parque; los casamientos, quinces y fiestas de fin
+            de año se lucen de noche con la iluminación de la galería y el patio.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Qué pasa si llueve?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>El salón cerrado y la galería semi cubierta permiten mover toda
+            la fiesta bajo techo sin suspender. Es una de las ventajas de tener
+            cuatro ambientes en el mismo lugar.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿El catering es propio u obligatorio?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Trabajamos con nuestro propio servicio de catering — recepción,
+            tablas, cazuelas, asados y barras — y también hacemos delivery para eventos
+            en domicilio. Contanos qué tenés en mente y lo armamos juntos.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Hacen eventos corporativos?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Sí: fiestas de fin de año, family days, afters y capacitaciones.
+            Sumamos proyección, sonido y formatos de catering pensados para empresas.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Cuántos invitados entran?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Depende del formato: no es lo mismo una recepción de pie que un
+            comedor formal. Contanos cuántos son y te decimos cómo conviene usar
+            los espacios.</p></div>
+          </details>
+          <details class="fitem">
+            <summary>¿Puedo visitar el lugar antes de decidir?<span class="fitem__x" aria-hidden="true"></span></summary>
+            <div class="fitem__body"><p>Claro — de hecho lo recomendamos. Coordinamos visitas por WhatsApp
+            al <a href="https://wa.me/5493512466429" target="_blank" rel="noopener">351&nbsp;246-6429</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA / RESERVA ============================== -->
+    <section class="cta section" id="reservar">
+      <div class="container">
+        <div class="cta__panel" data-stagger>
+          <div class="cta__copy">
+            <p class="badge">Reservá tu fecha</p>
+            <h2 class="section__title">Tu fecha se reserva <em class="grad">con una charla.</em></h2>
+            <p class="section__lead">Contanos qué querés festejar y te armamos una propuesta
+            a medida. Sin compromiso, con respuesta en el día.</p>
+            <ul class="cta__data">
+              <li><strong>Dirección</strong>Enfermera Clermont 256, Córdoba Capital</li>
+              <li><strong>WhatsApp</strong><a href="https://wa.me/5493512466429" target="_blank" rel="noopener">351 246-6429</a></li>
+              <li><strong>Email</strong><a href="mailto:hola@nicanormultiespacio.com.ar">hola@nicanormultiespacio.com.ar</a></li>
+              <li><strong>Instagram</strong><a href="https://www.instagram.com/nicanormultiespacio" target="_blank" rel="noopener">@nicanormultiespacio</a></li>
+            </ul>
+          </div>
+          <form class="form" id="reserva-form" novalidate>
+            <div class="form__row">
+              <label class="field"><span>Tu nombre</span><input type="text" name="nombre" id="f-nombre" autocomplete="name" required /></label>
+              <label class="field"><span>Tipo de evento</span>
+                <select name="evento" id="f-evento" required>
+                  <option value="" selected disabled>Elegí una opción</option>
+                  <option>Cumpleaños infantil</option>
+                  <option>Cumpleaños de 15</option>
+                  <option>Cumpleaños de adultos</option>
+                  <option>Casamiento</option>
+                  <option>Bautismo / comunión</option>
+                  <option>Evento corporativo</option>
+                  <option>Otro</option>
+                </select>
+              </label>
+            </div>
+            <div class="form__row">
+              <label class="field"><span>Fecha tentativa</span><input type="text" name="fecha" id="f-fecha" placeholder="Ej: sábado 22 de agosto" /></label>
+              <label class="field"><span>Invitados aprox.</span><input type="number" name="invitados" id="f-invitados" min="1" max="1000" placeholder="80" /></label>
+            </div>
+            <label class="field"><span>Contanos algo más (opcional)</span><textarea name="nota" id="f-nota" rows="3" placeholder="Horario, estilo, ideas…"></textarea></label>
+            <button class="btn btn--solid btn--block" data-magnetic type="submit">
+              Enviar consulta por WhatsApp
+            </button>
+            <p class="form__hint">Se abre WhatsApp con tu consulta ya escrita. No guardamos tus datos.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="footer">
+    <div class="container">
+      <span class="footer__logo" role="img" aria-label="Nicanor Multiespacio"></span>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h4>Contacto</h4>
+          <p>Enfermera Clermont 256<br />Córdoba Capital, Argentina</p>
+          <p><a href="https://wa.me/5493512466429" target="_blank" rel="noopener">WhatsApp 351 246-6429</a><br />
+          <a href="mailto:hola@nicanormultiespacio.com.ar">hola@nicanormultiespacio.com.ar</a></p>
+        </div>
+        <div class="footer__col">
+          <h4>Secciones</h4>
+          <p><a href="#espacios">Espacios</a><br /><a href="#servicios">Servicios</a><br /><a href="#galeria">Galería</a><br /><a href="#faq">Preguntas frecuentes</a></p>
+        </div>
+        <div class="footer__col">
+          <h4>Seguinos</h4>
+          <p><a href="https://www.instagram.com/nicanormultiespacio" target="_blank" rel="noopener">Instagram @nicanormultiespacio</a></p>
+          <p>Visitas y eventos<br />con reserva previa.</p>
+        </div>
+      </div>
+      <div class="footer__base">
+        <p>© <span id="year">2026</span> Nicanor Multiespacio · Córdoba</p>
+        <p class="footer__credits"><a href="assets/credits.json">Créditos fotográficos</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floatcta" href="https://wa.me/5493512466429?text=Hola%20Nicanor%2C%20quiero%20consultar%20por%20una%20fecha" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-1.7 0-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+  </a>
+</body>
+</html>
