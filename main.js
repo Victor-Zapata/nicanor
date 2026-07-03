@@ -355,7 +355,8 @@
     var radius = 500;
     var rot = 0, vel = 0;
     var BASE = reduced ? 0 : 0.025;  /* gentle idle spin, deg/frame */
-    var GAP = 42;                    /* px of breathing room between cards */
+    var narrow = mqNarrow.matches;   /* phones: coverflow — hide the back cards */
+    var GAP = narrow ? 70 : 42;      /* px of breathing room between cards */
     var dragging = false, lastX = 0, dragVel = 0, lastScroll = window.scrollY;
 
     function layout() {
@@ -372,9 +373,16 @@
       for (var k = 0; k < N; k++) {
         var ang = (k * step + rot) * Math.PI / 180;
         var c = Math.cos(ang);              /* 1 = front, -1 = back */
-        cards[k].style.opacity = (0.28 + 0.72 * (c * 0.5 + 0.5)).toFixed(3);
+        if (narrow) {
+          /* only the front card + its immediate neighbours; the back cards are
+             hidden so they don't pile up on the narrow screen */
+          cards[k].style.opacity = c > 0.30 ? (c * 0.5 + 0.5).toFixed(3) : "0";
+          cards[k].style.filter = "none";
+        } else {
+          cards[k].style.opacity = (0.28 + 0.72 * (c * 0.5 + 0.5)).toFixed(3);
+          cards[k].style.filter = c < -0.1 ? "blur(1.5px)" : "none";
+        }
         cards[k].style.zIndex = String(Math.round((c + 1) * 100));
-        cards[k].style.filter = c < -0.1 ? "blur(1.5px)" : "none";
         if (c > frontCos) { frontCos = c; frontIdx = k; }
       }
       for (var j = 0; j < N; j++) cards[j].classList.toggle("is-front", j === frontIdx && frontCos > 0.86);
