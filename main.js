@@ -321,6 +321,15 @@
     var originals = $$(".gallery-card", ring);
     if (originals.length < 2) return;
 
+    /* Re-evaluate when crossing the desktop/mobile breakpoint. */
+    var MOBILE = window.matchMedia("(max-width: 719px)");
+    if (MOBILE.addEventListener) {
+      MOBILE.addEventListener("change", function () { location.reload(); });
+    }
+    /* On phones the 3D ring gets cramped and photos overlap — bail out and let
+       the CSS fallback render a clean vertical column (stage stays non-ready). */
+    if (MOBILE.matches) return;
+
     /* densify the ring so there's always something up front */
     if (!ring.getAttribute("data-built")) {
       ring.setAttribute("data-built", "1");
@@ -374,20 +383,21 @@
       requestAnimationFrame(tick);
       if (document.hidden) return;
       if (!dragging) {
-        vel += (BASE - vel) * 0.035;        /* ease back to idle */
+        vel += (BASE - vel) * 0.035;        /* ease momentum back to gentle idle */
         rot += vel;
       }
       render();
     }
 
-    /* nudge speed while the page scrolls (subtle; page still scrolls) */
+    /* scrolling (up or down) gently turns the ring — subtle, follows direction */
     window.addEventListener("scroll", function () {
       if (reduced) return;
       var y = window.scrollY;
-      var dv = (y - lastScroll) * 0.006;
+      var d = y - lastScroll;               /* signed: down = +, up = − */
       lastScroll = y;
-      vel += dv;
-      if (vel > 1.5) vel = 1.5; if (vel < -1.5) vel = -1.5;
+      rot += d * 0.03;                       /* subtle direct turn with the scroll */
+      vel += d * 0.004;                      /* touch of momentum, eases back to idle */
+      if (vel > 0.6) vel = 0.6; if (vel < -0.6) vel = -0.6;
     }, { passive: true });
 
     /* pointer drag to rotate */

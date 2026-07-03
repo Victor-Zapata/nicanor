@@ -615,12 +615,12 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em
 }
 .gallery__hint svg { width: 18px; height: 18px; }
 
-/* No-JS / fallback: simple responsive strip */
+/* Mobile / no-JS fallback: clean vertical column (no cramped 3D ring) */
 .gallery__ring:not(.is-ready) {
   height: auto;
   perspective: none;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1rem;
   -webkit-mask-image: none; mask-image: none;
   cursor: default;
@@ -630,8 +630,16 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.08; letter-spacing: -0.015em
 }
 .gallery__ring:not(.is-ready) .gallery-card {
   position: relative; margin: 0; width: auto; inset: auto;
+  aspect-ratio: 4 / 3;   /* landscape so a stacked column isn't overly tall */
 }
 .gallery__ring:not(.is-ready) .gallery-card figcaption { opacity: 1; transform: none; }
+/* the drag hint is meaningless in the column fallback */
+.gallery__ring:not(.is-ready) + .gallery__hint { display: none; }
+
+@media (min-width: 540px) {
+  .gallery__ring:not(.is-ready) { grid-template-columns: repeat(2, 1fr); }
+  .gallery__ring:not(.is-ready) .gallery-card { aspect-ratio: 3 / 4; }
+}
 
 /* =============================================================
    9. Servicios — glass cards
