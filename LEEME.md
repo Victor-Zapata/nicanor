@@ -7,11 +7,14 @@
 3. Si después de subir cambios ves la versión vieja: es caché. Editá en `index.html`
    los `?v=20260702b` por la fecha del día (ej. `?v=20260715`) y volvé a subir.
 
-## Video del hero (opcional pero recomendado)
-El hero ya se ve premium con la animación de luces, pero está preparado para video:
-- Guardá un video corto (10–20 s, sin audio, ideal < 8 MB) como
-  **`assets/video/hero.mp4`** y se activa solo, con fundido.
-- Ideal: tomas del salón/parque de noche con luces, en horizontal.
+## Video del hero
+El fondo del hero ya trae un **video de gente celebrando** (`assets/video/hero.mp4`),
+puesto de forma sutil detrás del texto. Es un clip de stock con licencia libre
+(Pexels, uso comercial sin atribución obligatoria).
+- Para cambiarlo por uno propio: reemplazá `assets/video/hero.mp4` por otro clip
+  corto (10–20 s, sin audio, horizontal, ideal < 8 MB) con el mismo nombre.
+- Si querés que se vea más o menos, se ajusta la intensidad en `styles.css`
+  con la variable `--hero-video-op` (día y noche tienen valores distintos).
 
 ## Modo día / noche
 La web arranca según la preferencia del sistema del visitante y tiene un **botón

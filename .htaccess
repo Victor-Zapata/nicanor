@@ -33,6 +33,9 @@
   ExpiresByType image/avif "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 month"
 
+  # Video — cache long (rename if you swap it)
+  ExpiresByType video/mp4 "access plus 1 month"
+
   # Fonts — cache long, immutable
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType font/woff "access plus 1 year"
@@ -53,7 +56,7 @@
   </FilesMatch>
 
   # Images & fonts: long cache
-  <FilesMatch "\.(webp|jpg|jpeg|png|svg|avif|ico|woff|woff2)$">
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|avif|ico|mp4|woff|woff2)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 

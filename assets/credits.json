@@ -102,5 +102,13 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "foreign_landing_url": "https://www.flickr.com/photos/23088039@N08/3030697206",
     "src": "assets/img/gal-cupcakes.webp"
+  },
+  "hero-video": {
+    "id": "hero-video",
+    "title": "People Making a Toast and Drinking",
+    "creator": "Pexels",
+    "license": "Pexels License (free, commercial)",
+    "foreign_landing_url": "https://www.pexels.com/video/people-making-a-toast-and-drinking-7119628/",
+    "src": "assets/video/hero.mp4"
   }
 }
